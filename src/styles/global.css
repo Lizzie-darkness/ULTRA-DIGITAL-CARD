@@ -199,7 +199,7 @@ h1 {
 .links {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(10px, 1.7svh, 18px);
+  gap: clamp(16px, 2.5svh, 24px);
   width: 100%;
   min-width: 0;
 }
@@ -217,11 +217,12 @@ h1 {
   min-height: clamp(52px, 8svh, 72px);
   padding: 7px var(--button-padding);
   border-radius: 100px;
-  border: 1px solid #fd1c0d55;
-  background-color: #151515f2;
-  background-image: linear-gradient(165deg, #ffffff12 0%, #ffffff02 45%, #fd1c0d12 100%);
+  border: 1px solid #fd1c0d77;
+  background-color: #181818e8;
+  background-image: radial-gradient(ellipse at 42% -16%, #ffffff1f 0%, transparent 65%),
+    linear-gradient(165deg, #ffffff21 0%, #ffffff09 36%, #ffffff03 58%, #fd1c0d22 100%);
   --button-shadow: 0 6px 16px #0009, 0 2px 5px #0008;
-  box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -2px 9px #fd1c0d12, var(--button-shadow);
+  box-shadow: inset 0 1px 2px #ffffff40, inset 0 -3px 10px #fd1c0d2a, var(--button-shadow);
   color: var(--ink);
   text-decoration: none;
   font-size: clamp(18px, 4.7vw, 24px);
@@ -239,8 +240,8 @@ h1 {
   right: 14%;
   height: 1px;
   border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #ffffff65 54%, transparent);
-  opacity: .45;
+  background: linear-gradient(90deg, transparent, #ffffff85 54%, transparent);
+  opacity: .8;
   transition: opacity .22s ease;
   pointer-events: none;
 }
@@ -319,7 +320,7 @@ footer span { color: var(--accent); }
   }
   h1 { font-size: clamp(32px, 8vw, 52px); }
   .glass { min-height: 52px; }
-  .links { gap: 10px; }
+  .links { gap: clamp(13px, 2.2svh, 18px); }
 }
 @media (max-width: 359px) {
   .card { --icon-size: 30px; --button-padding: 10px; --button-gap: 6px; }
@@ -340,7 +341,7 @@ footer span { color: var(--accent); }
   }
   .card:has(> .links:not([hidden])) header { grid-column: 1; grid-row: 1; }
   .card:has(> .links:not([hidden])) .identity { grid-column: 1; grid-row: 2; }
-  .card:has(> .links:not([hidden])) .links { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .card:has(> .links:not([hidden])) .links { grid-column: 2; grid-row: 1 / 4; align-self: center; gap: 12px; }
   .card:has(> .links:not([hidden])) footer { grid-column: 1; grid-row: 3; }
   .card:has(> .links:not([hidden])) h1 { font-size: clamp(30px, 5vw, 48px); }
   .card:has(> .links:not([hidden])) footer { font-size: clamp(17px, 2.2vw, 22px); }
