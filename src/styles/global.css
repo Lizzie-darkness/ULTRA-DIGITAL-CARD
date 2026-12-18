@@ -49,9 +49,9 @@
   pointer-events: none;
   background: radial-gradient(circle closest-side,
     transparent 0 76%,
-    rgba(251,28,13,.035) 77%, rgba(251,28,13,.14) 79%, rgba(251,28,13,.045) 81%, transparent 83%,
-    transparent 86%, rgba(251,28,13,.045) 87%, rgba(251,28,13,.19) 89%, rgba(251,28,13,.045) 91%, transparent 93%,
-    transparent 95%, rgba(251,28,13,.05) 96%, rgba(251,28,13,.24) 98%, transparent 100%);
+    rgba(251,28,13,0.0158) 77%, rgba(251,28,13,0.063) 79%, rgba(251,28,13,0.0203) 81%, transparent 83%,
+    transparent 86%, rgba(251,28,13,0.0203) 87%, rgba(251,28,13,0.0855) 89%, rgba(251,28,13,0.0203) 91%, transparent 93%,
+    transparent 95%, rgba(251,28,13,0.0225) 96%, rgba(251,28,13,0.108) 98%, transparent 100%);
   --wave-mask: conic-gradient(from 0deg, #000 0deg, #000a 48deg, transparent 112deg, transparent 248deg, #000a 312deg, #000 360deg);
   -webkit-mask-image: var(--wave-mask);
   mask-image: var(--wave-mask);
