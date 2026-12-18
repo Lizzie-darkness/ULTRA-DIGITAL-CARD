@@ -1,7 +1,7 @@
-Tabler Icons — outline icons included in ULTRA Digital Card
+Tabler Icons — outline and filled icons included in ULTRA Digital Card
 Source: https://github.com/tabler/tabler-icons
-Icons: brand-whatsapp, brand-instagram, brand-facebook, world, arrow-up-right.
-Modification: 1.5px uniform stroke for the ULTRA visual system.
+Icons: brand-whatsapp, brand-instagram, brand-facebook (filled), world, arrow-up-right.
+Modification: 1.5px uniform outline stroke for the ULTRA visual system.
 
 MIT License
 
