@@ -1,0 +1,7 @@
+---
+import DigitalCard from '../../components/DigitalCard.astro';
+import team from '../../data/team.json';
+export function getStaticPaths(){ return team.map(person=>({params:{slug:person.slug},props:{person}})); }
+const {person}=Astro.props;
+---
+<DigitalCard person={person} />

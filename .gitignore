@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+
+# Configuración privada y archivos generados
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+public/fonts/*.otf
+public/fonts/*.ttf
+public/fonts/*.woff
+public/fonts/*.woff2
