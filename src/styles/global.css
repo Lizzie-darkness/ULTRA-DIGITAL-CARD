@@ -30,7 +30,9 @@ body {
   isolation: isolate;
 }
 /* Fondo ULTRA — SVG de marca intacto. Ambas curvas alcanzan el eje
-   horizontal de la ventana a la mitad del ciclo y regresan a sus esquinas. */
+   horizontal de la ventana a la mitad del ciclo y regresan a sus esquinas.
+   Límites verticales y diámetros acotados por altura: los halos y sus ondas
+   no se encuentran, ni siquiera en pantallas panorámicas. */
 .ambient {
   position: fixed;
   inset: 0;
@@ -38,8 +40,11 @@ body {
   pointer-events: none;
   z-index: -1;
   background: var(--bg);
-  --orb-a-size: clamp(320px, 58vw, 1100px);
-  --orb-b-size: clamp(520px, 86vw, 1700px);
+  --orb-a-size: min(clamp(320px, 58vw, 1100px), 95svh);
+  --orb-b-size: min(clamp(520px, 86vw, 1700px), 140svh);
+  /* Maqueta aprobada: 22% visible arriba, 33% abajo = 45% central libre. */
+  --halo-top-visible: 22%;
+  --halo-bottom-visible: 33%;
   --halo-y-travel: clamp(8px, 2.4vh, 26px);
   --halo-period: 98s;
 }
@@ -90,7 +95,8 @@ body {
   --wave-period: 12s;
   --wave-delay: -3s;
   width: var(--orb-a-size);
-  top: calc(var(--orb-a-size) * -.66);
+  /* Compensar el crecimiento máximo de 2% alrededor del centro. */
+  top: calc(var(--halo-top-visible) - var(--orb-a-size) * 1.01);
   left: calc(var(--orb-a-size) * -.63);
   /* El centro inicial está en -13% del diámetro. */
   --halo-travel-x: calc(var(--halo-center) + var(--orb-a-size) * .13);
@@ -101,7 +107,7 @@ body {
   --wave-period: 14s;
   --wave-delay: -7s;
   width: var(--orb-b-size);
-  bottom: calc(var(--orb-b-size) * -.67);
+  bottom: calc(var(--halo-bottom-visible) - var(--orb-b-size) * 1.01);
   right: calc(var(--orb-b-size) * -.40);
   /* El centro inicial está a 10% del diámetro del borde derecho. */
   --halo-travel-x: calc(var(--halo-center) - var(--orb-b-size) * .10);
@@ -113,30 +119,35 @@ body {
   .orb { --halo-center: 50cqw; }
 }
 @media (min-width: 600px) and (max-width: 1023px) {
-  .ambient { --halo-period: 74s; }
+  .ambient {
+    --halo-top-visible: 21%;
+    --halo-bottom-visible: 29%;
+    --halo-period: 74s;
+  }
 }
 @media (max-width: 599px) {
   .ambient {
-    --orb-a-size: clamp(280px, 91vw, 450px);
-    --orb-b-size: clamp(420px, 122vw, 720px);
+    --orb-a-size: min(clamp(280px, 91vw, 450px), 95svh);
+    --orb-b-size: min(clamp(420px, 122vw, 720px), 140svh);
+    /* 19% superior y 24% inferior = 57% central libre. */
+    --halo-top-visible: 19%;
+    --halo-bottom-visible: 24%;
     --halo-y-travel: clamp(6px, 1.8vh, 20px);
     --halo-period: 62s;
   }
   .orb-a {
-    top: calc(var(--orb-a-size) * -.63);
     left: calc(var(--orb-a-size) * -.68);
     --halo-travel-x: calc(var(--halo-center) + var(--orb-a-size) * .18);
   }
   .orb-b {
     right: calc(var(--orb-b-size) * -.32);
-    bottom: calc(var(--orb-b-size) * -.69);
     --halo-travel-x: calc(var(--halo-center) - var(--orb-b-size) * .18);
   }
 }
 @media (orientation: landscape) and (max-height: 550px) {
   .ambient {
-    --orb-a-size: clamp(240px, 90vh, 480px);
-    --orb-b-size: clamp(320px, 118vh, 640px);
+    --orb-a-size: min(clamp(240px, 90svh, 480px), 95svh);
+    --orb-b-size: min(clamp(320px, 118svh, 640px), 140svh);
     --halo-y-travel: clamp(5px, 2vh, 12px);
   }
 }
@@ -350,51 +361,52 @@ footer span { color: var(--accent); }
   .card:has(> .links:not([hidden])) { --icon-size: 30px; --button-padding: 12px; --button-gap: 6px; }
   .card:has(> .links:not([hidden])) .glass { font-size: 18px; }
 }
-/* Centro exacto al 50%, recorrido simétrico, inicio y final idénticos. */
+/* Centro exacto al 50% y límites constantes de separación.
+   La deriva vertical se aleja del eje, no invade el espacio reservado. */
 @keyframes halo-sweep-top {
   0% { transform: translate(calc(var(--halo-travel-x) * 0), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1); }
-  6.25% { transform: translate(calc(var(--halo-travel-x) * 0.03806), calc(var(--halo-travel-y) * 0.382683)) rotate(1.712711deg) scale(1.000761); }
-  12.5% { transform: translate(calc(var(--halo-travel-x) * 0.146447), calc(var(--halo-travel-y) * 0.707107)) rotate(6.590097deg) scale(1.002929); }
-  18.75% { transform: translate(calc(var(--halo-travel-x) * 0.308658), calc(var(--halo-travel-y) * 0.92388)) rotate(13.889623deg) scale(1.006173); }
-  25% { transform: translate(calc(var(--halo-travel-x) * 0.5), calc(var(--halo-travel-y) * 1)) rotate(22.5deg) scale(1.01); }
-  31.25% { transform: translate(calc(var(--halo-travel-x) * 0.691342), calc(var(--halo-travel-y) * 0.92388)) rotate(31.110377deg) scale(1.013827); }
-  37.5% { transform: translate(calc(var(--halo-travel-x) * 0.853553), calc(var(--halo-travel-y) * 0.707107)) rotate(38.409903deg) scale(1.017071); }
-  43.75% { transform: translate(calc(var(--halo-travel-x) * 0.96194), calc(var(--halo-travel-y) * 0.382683)) rotate(43.287289deg) scale(1.019239); }
+  6.25% { transform: translate(calc(var(--halo-travel-x) * 0.03806), calc(var(--halo-travel-y) * -0.146447)) rotate(1.712711deg) scale(1.000761); }
+  12.5% { transform: translate(calc(var(--halo-travel-x) * 0.146447), calc(var(--halo-travel-y) * -0.5)) rotate(6.590097deg) scale(1.002929); }
+  18.75% { transform: translate(calc(var(--halo-travel-x) * 0.308658), calc(var(--halo-travel-y) * -0.853553)) rotate(13.889623deg) scale(1.006173); }
+  25% { transform: translate(calc(var(--halo-travel-x) * 0.5), calc(var(--halo-travel-y) * -1)) rotate(22.5deg) scale(1.01); }
+  31.25% { transform: translate(calc(var(--halo-travel-x) * 0.691342), calc(var(--halo-travel-y) * -0.853553)) rotate(31.110377deg) scale(1.013827); }
+  37.5% { transform: translate(calc(var(--halo-travel-x) * 0.853553), calc(var(--halo-travel-y) * -0.5)) rotate(38.409903deg) scale(1.017071); }
+  43.75% { transform: translate(calc(var(--halo-travel-x) * 0.96194), calc(var(--halo-travel-y) * -0.146447)) rotate(43.287289deg) scale(1.019239); }
   50% { transform: translate(calc(var(--halo-travel-x) * 1), calc(var(--halo-travel-y) * 0)) rotate(45deg) scale(1.02); }
-  56.25% { transform: translate(calc(var(--halo-travel-x) * 0.96194), calc(var(--halo-travel-y) * -0.382683)) rotate(43.287289deg) scale(1.019239); }
-  62.5% { transform: translate(calc(var(--halo-travel-x) * 0.853553), calc(var(--halo-travel-y) * -0.707107)) rotate(38.409903deg) scale(1.017071); }
-  68.75% { transform: translate(calc(var(--halo-travel-x) * 0.691342), calc(var(--halo-travel-y) * -0.92388)) rotate(31.110377deg) scale(1.013827); }
+  56.25% { transform: translate(calc(var(--halo-travel-x) * 0.96194), calc(var(--halo-travel-y) * -0.146447)) rotate(43.287289deg) scale(1.019239); }
+  62.5% { transform: translate(calc(var(--halo-travel-x) * 0.853553), calc(var(--halo-travel-y) * -0.5)) rotate(38.409903deg) scale(1.017071); }
+  68.75% { transform: translate(calc(var(--halo-travel-x) * 0.691342), calc(var(--halo-travel-y) * -0.853553)) rotate(31.110377deg) scale(1.013827); }
   75% { transform: translate(calc(var(--halo-travel-x) * 0.5), calc(var(--halo-travel-y) * -1)) rotate(22.5deg) scale(1.01); }
-  81.25% { transform: translate(calc(var(--halo-travel-x) * 0.308658), calc(var(--halo-travel-y) * -0.92388)) rotate(13.889623deg) scale(1.006173); }
-  87.5% { transform: translate(calc(var(--halo-travel-x) * 0.146447), calc(var(--halo-travel-y) * -0.707107)) rotate(6.590097deg) scale(1.002929); }
-  93.75% { transform: translate(calc(var(--halo-travel-x) * 0.03806), calc(var(--halo-travel-y) * -0.382683)) rotate(1.712711deg) scale(1.000761); }
+  81.25% { transform: translate(calc(var(--halo-travel-x) * 0.308658), calc(var(--halo-travel-y) * -0.853553)) rotate(13.889623deg) scale(1.006173); }
+  87.5% { transform: translate(calc(var(--halo-travel-x) * 0.146447), calc(var(--halo-travel-y) * -0.5)) rotate(6.590097deg) scale(1.002929); }
+  93.75% { transform: translate(calc(var(--halo-travel-x) * 0.03806), calc(var(--halo-travel-y) * -0.146447)) rotate(1.712711deg) scale(1.000761); }
   100% { transform: translate(calc(var(--halo-travel-x) * 0), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1); }
 }
 @keyframes halo-sweep-bottom {
   0% { transform: translate(calc(var(--halo-travel-x) * 0), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1); }
-  6.25% { transform: translate(calc(var(--halo-travel-x) * -0.03806), calc(var(--halo-travel-y) * -0.382683)) rotate(1.913417deg) scale(1.000761); }
-  12.5% { transform: translate(calc(var(--halo-travel-x) * -0.146447), calc(var(--halo-travel-y) * -0.707107)) rotate(3.535534deg) scale(1.002929); }
-  18.75% { transform: translate(calc(var(--halo-travel-x) * -0.308658), calc(var(--halo-travel-y) * -0.92388)) rotate(4.619398deg) scale(1.006173); }
-  25% { transform: translate(calc(var(--halo-travel-x) * -0.5), calc(var(--halo-travel-y) * -1)) rotate(5deg) scale(1.01); }
-  31.25% { transform: translate(calc(var(--halo-travel-x) * -0.691342), calc(var(--halo-travel-y) * -0.92388)) rotate(4.619398deg) scale(1.013827); }
-  37.5% { transform: translate(calc(var(--halo-travel-x) * -0.853553), calc(var(--halo-travel-y) * -0.707107)) rotate(3.535534deg) scale(1.017071); }
-  43.75% { transform: translate(calc(var(--halo-travel-x) * -0.96194), calc(var(--halo-travel-y) * -0.382683)) rotate(1.913417deg) scale(1.019239); }
+  6.25% { transform: translate(calc(var(--halo-travel-x) * -0.03806), calc(var(--halo-travel-y) * 0.146447)) rotate(1.913417deg) scale(1.000761); }
+  12.5% { transform: translate(calc(var(--halo-travel-x) * -0.146447), calc(var(--halo-travel-y) * 0.5)) rotate(3.535534deg) scale(1.002929); }
+  18.75% { transform: translate(calc(var(--halo-travel-x) * -0.308658), calc(var(--halo-travel-y) * 0.853553)) rotate(4.619398deg) scale(1.006173); }
+  25% { transform: translate(calc(var(--halo-travel-x) * -0.5), calc(var(--halo-travel-y) * 1)) rotate(5deg) scale(1.01); }
+  31.25% { transform: translate(calc(var(--halo-travel-x) * -0.691342), calc(var(--halo-travel-y) * 0.853553)) rotate(4.619398deg) scale(1.013827); }
+  37.5% { transform: translate(calc(var(--halo-travel-x) * -0.853553), calc(var(--halo-travel-y) * 0.5)) rotate(3.535534deg) scale(1.017071); }
+  43.75% { transform: translate(calc(var(--halo-travel-x) * -0.96194), calc(var(--halo-travel-y) * 0.146447)) rotate(1.913417deg) scale(1.019239); }
   50% { transform: translate(calc(var(--halo-travel-x) * -1), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1.02); }
-  56.25% { transform: translate(calc(var(--halo-travel-x) * -0.96194), calc(var(--halo-travel-y) * 0.382683)) rotate(-1.913417deg) scale(1.019239); }
-  62.5% { transform: translate(calc(var(--halo-travel-x) * -0.853553), calc(var(--halo-travel-y) * 0.707107)) rotate(-3.535534deg) scale(1.017071); }
-  68.75% { transform: translate(calc(var(--halo-travel-x) * -0.691342), calc(var(--halo-travel-y) * 0.92388)) rotate(-4.619398deg) scale(1.013827); }
+  56.25% { transform: translate(calc(var(--halo-travel-x) * -0.96194), calc(var(--halo-travel-y) * 0.146447)) rotate(-1.913417deg) scale(1.019239); }
+  62.5% { transform: translate(calc(var(--halo-travel-x) * -0.853553), calc(var(--halo-travel-y) * 0.5)) rotate(-3.535534deg) scale(1.017071); }
+  68.75% { transform: translate(calc(var(--halo-travel-x) * -0.691342), calc(var(--halo-travel-y) * 0.853553)) rotate(-4.619398deg) scale(1.013827); }
   75% { transform: translate(calc(var(--halo-travel-x) * -0.5), calc(var(--halo-travel-y) * 1)) rotate(-5deg) scale(1.01); }
-  81.25% { transform: translate(calc(var(--halo-travel-x) * -0.308658), calc(var(--halo-travel-y) * 0.92388)) rotate(-4.619398deg) scale(1.006173); }
-  87.5% { transform: translate(calc(var(--halo-travel-x) * -0.146447), calc(var(--halo-travel-y) * 0.707107)) rotate(-3.535534deg) scale(1.002929); }
-  93.75% { transform: translate(calc(var(--halo-travel-x) * -0.03806), calc(var(--halo-travel-y) * 0.382683)) rotate(-1.913417deg) scale(1.000761); }
+  81.25% { transform: translate(calc(var(--halo-travel-x) * -0.308658), calc(var(--halo-travel-y) * 0.853553)) rotate(-4.619398deg) scale(1.006173); }
+  87.5% { transform: translate(calc(var(--halo-travel-x) * -0.146447), calc(var(--halo-travel-y) * 0.5)) rotate(-3.535534deg) scale(1.002929); }
+  93.75% { transform: translate(calc(var(--halo-travel-x) * -0.03806), calc(var(--halo-travel-y) * 0.146447)) rotate(-1.913417deg) scale(1.000761); }
   100% { transform: translate(calc(var(--halo-travel-x) * 0), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1); }
 }
 @keyframes halo-water-wave {
   0% { transform: rotate(var(--halo-angle)) scale(1); opacity: 0; }
   22% { transform: rotate(var(--halo-angle)) scale(1.08); opacity: .78; }
   48% { transform: rotate(var(--halo-angle)) scale(1.18); opacity: .68; }
-  75% { transform: rotate(var(--halo-angle)) scale(1.28); opacity: .34; }
-  100% { transform: rotate(var(--halo-angle)) scale(1.38); opacity: 0; }
+  75% { transform: rotate(var(--halo-angle)) scale(1.25); opacity: .34; }
+  100% { transform: rotate(var(--halo-angle)) scale(1.32); opacity: 0; }
 }
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
