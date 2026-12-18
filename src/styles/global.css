@@ -264,29 +264,51 @@ h1 {
 }
 .glass[aria-disabled=true] { cursor: default; opacity: .66; }
 .glass[aria-disabled=true] .contact-arrow { visibility: hidden; }
-/* Sin cajas ni divisiones internas: icono, etiqueta centrada y flecha de salida. */
+/* Retícula de acciones: los tres elementos comparten el eje horizontal real.
+   Los logos usan su caja visual original de 24x24, no trazos reinterpretados. */
 .symbol, .contact-arrow {
   display: grid;
   place-items: center;
   justify-self: center;
-  width: 100%;
-  aspect-ratio: 1;
+  align-self: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 .symbol { grid-column: 1; }
 .symbol svg {
   display: block;
-  width: 58%;
-  height: 58%;
+  width: clamp(25px, 6.5vw, 30px);
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1;
 }
-.contact-arrow { grid-column: 3; color: #e6e6e67a; transition: color .22s ease; }
-.contact-arrow svg { display: block; width: 46%; height: 46%; }
-.glass .separator { display: none; }
+.symbol svg[data-icon="facebook"] {
+  /* El círculo sólido tiene mayor masa óptica que Instagram y WhatsApp. */
+  width: clamp(24px, 6vw, 28px);
+}
+.contact-arrow {
+  grid-column: 3;
+  color: #e6e6e6b0;
+  transition: color .22s ease;
+}
+.contact-arrow svg {
+  display: block;
+  width: clamp(20px, 5.4vw, 24px);
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
 .glass .contact-label {
   grid-column: 2;
   display: block;
   min-width: 0;
+  align-self: center;
+  justify-self: stretch;
   text-align: center;
   overflow-wrap: anywhere;
+  /* Corrección óptica de Founders Grotesk: su dibujo visible queda alto
+     respecto al centro de su caja de línea (2–4 px a 24 px). */
+  transform: translateY(.125em);
 }
 footer {
   width: 100%;
