@@ -3,8 +3,8 @@
 @font-face{font-family:Founders;src:url('/fonts/FoundersGrotesk-Bold.otf') format('opentype');font-weight:700;font-display:swap}
 :root{color-scheme:dark;--accent:#FD1C0D;--bg:#1E1E1E;--ink:#E6E6E6;--warm:#F65609;--gutter:clamp(20px,6.15vw,120px);--vertical:clamp(24px,4svh,80px);--content: min(100%,520px);font-family:Founders,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}html{min-width:0}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(var(--vertical),env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(var(--vertical),env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:var(--bg);isolation:isolate}
-/* Fondo ULTRA — círculos con geometría limpia y transiciones de marca.
-   Los efectos glass permanecen exclusivamente en los botones.
+/* Fondo ULTRA — halo vectorial extraído de degradados.svg (arte de marca).
+   El interior del círculo se funde con el fondo corporativo sin sombra exterior.
    Posición y drift son provisionales mientras se aprueba la referencia motion. */
 .ambient {
   position: fixed;
@@ -25,19 +25,22 @@
   opacity: 1;
   animation: drift 14s ease-in-out infinite alternate;
 }
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/assets/gradients/ultra-halo.svg') center / contain no-repeat;
+}
+.orb-a::before { transform: rotate(135deg); }
 .orb-a {
   width: var(--orb-a-size);
   top: calc(var(--orb-a-size) * -.66);
   left: calc(var(--orb-a-size) * -.63);
-  /* Acento de naranja a rojo, sin halo ni segundo contorno. */
-  background: linear-gradient(135deg, var(--warm) 0%, var(--accent) 58%, #e51a10 100%);
 }
 .orb-b {
   width: var(--orb-b-size);
   bottom: calc(var(--orb-b-size) * -.67);
   right: calc(var(--orb-b-size) * -.40);
-  /* Arco rojo limpio, que se funde con el negro corporativo. */
-  background: linear-gradient(to bottom, var(--accent) 0%, #b02416 7%, #5f2721 16%, var(--bg) 34%, var(--bg) 100%);
   animation-delay: -7s;
 }
 @media (max-width: 599px) {
