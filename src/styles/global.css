@@ -228,12 +228,12 @@ h1 {
   min-height: clamp(52px, 8svh, 72px);
   padding: 7px var(--button-padding);
   border-radius: 100px;
-  border: 1px solid #fd1c0d77;
+  border: 1px solid #fd1c0d82;
   background-color: #181818e8;
-  background-image: radial-gradient(ellipse at 42% -16%, #ffffff1f 0%, transparent 65%),
-    linear-gradient(165deg, #ffffff21 0%, #ffffff09 36%, #ffffff03 58%, #fd1c0d22 100%);
+  background-image: radial-gradient(ellipse at 42% -16%, #ffffff27 0%, transparent 65%),
+    linear-gradient(165deg, #ffffff25 0%, #ffffff09 36%, #ffffff03 58%, #fd1c0d2a 100%);
   --button-shadow: 0 6px 16px #0009, 0 2px 5px #0008;
-  box-shadow: inset 0 1px 2px #ffffff40, inset 0 -3px 10px #fd1c0d2a, var(--button-shadow);
+  box-shadow: inset 0 1px 2px #ffffff48, inset 0 -3px 11px #fd1c0d36, 0 0 9px #fd1c0d16, var(--button-shadow);
   color: var(--ink);
   text-decoration: none;
   font-size: clamp(18px, 4.7vw, 24px);
@@ -251,8 +251,8 @@ h1 {
   right: 14%;
   height: 1px;
   border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #ffffff85 54%, transparent);
-  opacity: .8;
+  background: linear-gradient(90deg, transparent, #ffffff95 54%, transparent);
+  opacity: .85;
   transition: opacity .22s ease;
   pointer-events: none;
 }
@@ -325,7 +325,7 @@ footer span { color: var(--accent); }
   .glass[href]:hover {
     transform: translateY(-1px);
     border-color: #fd1c0d88;
-    box-shadow: inset 0 1px 1px #ffffff38, inset 0 -3px 10px #fd1c0d25, 0 0 10px #fd1c0d24, var(--button-shadow);
+    box-shadow: inset 0 1px 2px #ffffff52, inset 0 -3px 11px #fd1c0d3c, 0 0 12px #fd1c0d30, var(--button-shadow);
   }
   .glass[href]:hover .contact-arrow { color: var(--ink); }
 }
@@ -335,7 +335,7 @@ footer span { color: var(--accent); }
 .glass[href].is-pressed {
   transform: scale(.98);
   border-color: #fd1c0dbf;
-  box-shadow: inset 0 1px 2px #ffffff55, inset 0 -3px 12px #fd1c0d35, 0 0 15px #fd1c0d45, var(--button-shadow);
+  box-shadow: inset 0 1px 2px #ffffff60, inset 0 -3px 12px #fd1c0d42, 0 0 15px #fd1c0d50, var(--button-shadow);
 }
 .glass[href]:active::after,
 .glass[href].is-pressed::after { opacity: 1; }
