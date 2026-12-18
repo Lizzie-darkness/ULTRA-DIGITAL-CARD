@@ -1,0 +1,51 @@
+---
+// Tabler Icons (MIT), copyright Paweł Kuna.
+// Original outline paths: https://github.com/tabler/tabler-icons/tree/main/icons/outline
+// License distributed at public/licenses/tabler-icons.txt.
+// Centralizar estilos y geometrías para mantener la iconografía ULTRA uniforme.
+import type { ContactKind } from '../data/profiles';
+
+interface Props {
+  name: ContactKind | 'arrow-up-right';
+}
+
+const { name } = Astro.props;
+const paths = {
+  "whatsapp": [
+    "M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9",
+    "M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"
+  ],
+  "instagram": [
+    "M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10",
+    "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0",
+    "M17 7v.01"
+  ],
+  "facebook": [
+    "M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"
+  ],
+  "website": [
+    "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0",
+    "M3.6 9h16.8",
+    "M3.6 15h16.8",
+    "M11.5 3a17 17 0 0 0 0 18",
+    "M12.5 3a17 17 0 0 1 0 18"
+  ],
+  "arrow-up-right": [
+    "M17 7l-10 10",
+    "M8 7l9 0l0 9"
+  ]
+} as const;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {paths[name].map(d => <path d={d} vector-effect="non-scaling-stroke" />)}
+</svg>
