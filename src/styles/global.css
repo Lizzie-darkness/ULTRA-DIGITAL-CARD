@@ -203,7 +203,7 @@ h1 {
   width: 100%;
   min-width: 0;
 }
-/* Liquid Glass — opción 02 aprobada: reflejo inferior y neón sólo al interactuar. */
+/* Liquid Glass refinado: base negra semiópaca, separación del fondo y neón al interactuar. */
 .glass {
   position: relative;
   isolation: isolate;
@@ -218,8 +218,10 @@ h1 {
   padding: 7px var(--button-padding);
   border-radius: 100px;
   border: 1px solid #fd1c0d55;
-  background: linear-gradient(165deg, #ffffff14 0%, #ffffff03 45%, #fd1c0d1a 100%);
-  box-shadow: inset 0 1px 0 #ffffff25, inset 0 -2px 9px #fd1c0d15, 0 5px 14px #0002;
+  background-color: #151515f2;
+  background-image: linear-gradient(165deg, #ffffff12 0%, #ffffff02 45%, #fd1c0d12 100%);
+  --button-shadow: 0 6px 16px #0009, 0 2px 5px #0008;
+  box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -2px 9px #fd1c0d12, var(--button-shadow);
   color: var(--ink);
   text-decoration: none;
   font-size: clamp(18px, 4.7vw, 24px);
@@ -228,17 +230,6 @@ h1 {
   transition: transform .2s ease, box-shadow .22s ease, border-color .22s ease;
   -webkit-tap-highlight-color: transparent;
   text-align: center;
-}
-.glass::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 24%, #ffffff05 37%, #ffffff21 49%, #ffffff06 58%, transparent 74%);
-  transform: translateX(-125%);
-  animation: shine 8s ease-in-out infinite;
-  animation-delay: var(--delay);
-  pointer-events: none;
 }
 .glass::after {
   content: "";
@@ -249,7 +240,7 @@ h1 {
   height: 1px;
   border-radius: 50%;
   background: linear-gradient(90deg, transparent, #ffffff65 54%, transparent);
-  opacity: .72;
+  opacity: .45;
   transition: opacity .22s ease;
   pointer-events: none;
 }
@@ -257,7 +248,7 @@ h1 {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
   border-color: #fd1c0dbb;
-  box-shadow: inset 0 1px 2px #ffffff40, inset 0 -3px 12px #fd1c0d2e, 0 0 14px #fd1c0d40;
+  box-shadow: inset 0 1px 2px #ffffff40, inset 0 -3px 12px #fd1c0d2e, 0 0 14px #fd1c0d40, var(--button-shadow);
 }
 .glass[aria-disabled=true] { cursor: default; opacity: .66; }
 .glass[aria-disabled=true] .contact-arrow { visibility: hidden; }
@@ -300,7 +291,7 @@ footer span { color: var(--accent); }
   .glass[href]:hover {
     transform: translateY(-1px);
     border-color: #fd1c0d88;
-    box-shadow: inset 0 1px 1px #ffffff38, inset 0 -3px 10px #fd1c0d25, 0 0 10px #fd1c0d24, 0 5px 14px #0002;
+    box-shadow: inset 0 1px 1px #ffffff38, inset 0 -3px 10px #fd1c0d25, 0 0 10px #fd1c0d24, var(--button-shadow);
   }
   .glass[href]:hover .contact-arrow { color: var(--ink); }
 }
@@ -310,7 +301,7 @@ footer span { color: var(--accent); }
 .glass[href].is-pressed {
   transform: scale(.98);
   border-color: #fd1c0dbf;
-  box-shadow: inset 0 1px 2px #ffffff55, inset 0 -3px 12px #fd1c0d35, 0 0 15px #fd1c0d45, 0 5px 14px #0002;
+  box-shadow: inset 0 1px 2px #ffffff55, inset 0 -3px 12px #fd1c0d35, 0 0 15px #fd1c0d45, var(--button-shadow);
 }
 .glass[href]:active::after,
 .glass[href].is-pressed::after { opacity: 1; }
@@ -358,7 +349,6 @@ footer span { color: var(--accent); }
   .card:has(> .links:not([hidden])) { --icon-size: 30px; --button-padding: 12px; --button-gap: 6px; }
   .card:has(> .links:not([hidden])) .glass { font-size: 18px; }
 }
-@keyframes shine{0%,35%{transform:translateX(-125%)}65%,100%{transform:translateX(125%)}}
 /* Centro exacto al 50%, recorrido simétrico, inicio y final idénticos. */
 @keyframes halo-sweep-top {
   0% { transform: translate(calc(var(--halo-travel-x) * 0), calc(var(--halo-travel-y) * 0)) rotate(0deg) scale(1); }
