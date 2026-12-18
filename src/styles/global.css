@@ -5,7 +5,8 @@
 *{box-sizing:border-box}html{min-width:0}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(var(--vertical),env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(var(--vertical),env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:var(--bg);isolation:isolate}
 /* Fondo ULTRA — halo vectorial extraído de degradados.svg (arte de marca).
    El interior del círculo se funde con el fondo corporativo sin sombra exterior.
-   Posición y drift son provisionales mientras se aprueba la referencia motion. */
+   Motion: recorridos elípticos lentos e independientes, inspirados en la referencia.
+   El SVG original no se modifica; sólo se transforman sus contenedores. */
 .ambient {
   position: fixed;
   inset: 0;
@@ -23,7 +24,7 @@
   border: 0;
   box-shadow: none;
   opacity: 1;
-  animation: drift 14s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .orb::before {
   content: "";
@@ -36,12 +37,13 @@
   width: var(--orb-a-size);
   top: calc(var(--orb-a-size) * -.66);
   left: calc(var(--orb-a-size) * -.63);
+  animation: halo-sweep-top 17s linear infinite;
 }
 .orb-b {
   width: var(--orb-b-size);
   bottom: calc(var(--orb-b-size) * -.67);
   right: calc(var(--orb-b-size) * -.40);
-  animation-delay: -7s;
+  animation: halo-sweep-bottom 21s linear infinite;
 }
 @media (max-width: 599px) {
   .ambient { --orb-a-size: clamp(280px, 91vw, 450px); --orb-b-size: clamp(420px, 122vw, 720px); }
@@ -54,7 +56,48 @@
 @media(min-width:1024px){.card{width:min(100%,440px)}}
 @media(max-height:760px){.card{gap:clamp(14px,2.6svh,24px)}.brand{width:clamp(132px,36vw,176px)}h1{font-size:clamp(32px,8vw,52px)}.glass{min-height:52px}.symbol{width:34px}.links{gap:10px}}
 @media(orientation:landscape) and (max-height:550px) and (min-width:650px){.card{width:min(100%,780px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,64px);row-gap:16px;align-items:center}.card header{grid-column:1;grid-row:1}.identity{grid-column:1;grid-row:2}.links{grid-column:2;grid-row:1/4}.card footer{grid-column:1;grid-row:3}.brand{width:160px}}
-@keyframes shine{0%,35%{transform:translateX(-125%)}65%,100%{transform:translateX(125%)}}@keyframes drift{to{transform:translate(3vw,3vh) scale(1.045)}}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shine{0%,35%{transform:translateX(-125%)}65%,100%{transform:translateX(125%)}}
+/* 16 tramos por vuelta para una trayectoria curva sin frenadas ni saltos.
+   Las posiciones inicial y final son idénticas. */
+@keyframes halo-sweep-top {
+  0% { transform: translate(0vw, 0vh) rotate(0deg) scale(1); }
+  6.25% { transform: translate(2.74vw, 1.531vh) rotate(3.045deg) scale(1.002); }
+  12.5% { transform: translate(10.544vw, 2.828vh) rotate(11.716deg) scale(1.007); }
+  18.75% { transform: translate(22.223vw, 3.696vh) rotate(24.693deg) scale(1.015); }
+  25% { transform: translate(36vw, 4vh) rotate(40deg) scale(1.025); }
+  31.25% { transform: translate(49.777vw, 3.696vh) rotate(55.307deg) scale(1.035); }
+  37.5% { transform: translate(61.456vw, 2.828vh) rotate(68.284deg) scale(1.043); }
+  43.75% { transform: translate(69.26vw, 1.531vh) rotate(76.955deg) scale(1.048); }
+  50% { transform: translate(72vw, 0vh) rotate(80deg) scale(1.05); }
+  56.25% { transform: translate(69.26vw, -1.531vh) rotate(76.955deg) scale(1.048); }
+  62.5% { transform: translate(61.456vw, -2.828vh) rotate(68.284deg) scale(1.043); }
+  68.75% { transform: translate(49.777vw, -3.696vh) rotate(55.307deg) scale(1.035); }
+  75% { transform: translate(36vw, -4vh) rotate(40deg) scale(1.025); }
+  81.25% { transform: translate(22.223vw, -3.696vh) rotate(24.693deg) scale(1.015); }
+  87.5% { transform: translate(10.544vw, -2.828vh) rotate(11.716deg) scale(1.007); }
+  93.75% { transform: translate(2.74vw, -1.531vh) rotate(3.045deg) scale(1.002); }
+  100% { transform: translate(0vw, 0vh) rotate(0deg) scale(1); }
+}
+@keyframes halo-sweep-bottom {
+  0% { transform: translate(0vw, 0vh) rotate(0deg) scale(1); }
+  6.25% { transform: translate(-2.588vw, -1.339vh) rotate(1.218deg) scale(1.001); }
+  12.5% { transform: translate(-9.958vw, -2.475vh) rotate(4.686deg) scale(1.005); }
+  18.75% { transform: translate(-20.989vw, -3.234vh) rotate(9.877deg) scale(1.011); }
+  25% { transform: translate(-34vw, -3.5vh) rotate(16deg) scale(1.018); }
+  31.25% { transform: translate(-47.011vw, -3.234vh) rotate(22.123deg) scale(1.024); }
+  37.5% { transform: translate(-58.042vw, -2.475vh) rotate(27.314deg) scale(1.03); }
+  43.75% { transform: translate(-65.412vw, -1.339vh) rotate(30.782deg) scale(1.034); }
+  50% { transform: translate(-68vw, 0vh) rotate(32deg) scale(1.035); }
+  56.25% { transform: translate(-65.412vw, 1.339vh) rotate(30.782deg) scale(1.034); }
+  62.5% { transform: translate(-58.042vw, 2.475vh) rotate(27.314deg) scale(1.03); }
+  68.75% { transform: translate(-47.011vw, 3.234vh) rotate(22.123deg) scale(1.024); }
+  75% { transform: translate(-34vw, 3.5vh) rotate(16deg) scale(1.018); }
+  81.25% { transform: translate(-20.989vw, 3.234vh) rotate(9.877deg) scale(1.011); }
+  87.5% { transform: translate(-9.958vw, 2.475vh) rotate(4.686deg) scale(1.005); }
+  93.75% { transform: translate(-2.588vw, 1.339vh) rotate(1.218deg) scale(1.001); }
+  100% { transform: translate(0vw, 0vh) rotate(0deg) scale(1); }
+}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
