@@ -58,7 +58,7 @@ npm run preview
 - Validar logo, uso de fuentes comerciales y degradados con dirección de arte.
 - QA responsive (320 px, móviles, iPad vertical y horizontal, web/4K); restaurar profundidad del tratamiento visual inicial.
 - Integrar referencia de movimiento de círculos cuando sea aprobada.
-- Confirmar los destinos oficiales y números comerciales; eliminar perfiles ficticios.
+- Validar en navegador los destinos corporativos y el WhatsApp de Johan facilitados para revisión; completar los datos autorizados de los demás ejecutivos y eliminar perfiles ficticios.
 - Revisar dependencias (en la instalación previa se reportaron vulnerabilidades), obtener lockfile y ejecutar build, pruebas funcionales y accesibilidad en navegador.
 - Validar dominio y hosting, QR definitivos y documentación de handoff.
 

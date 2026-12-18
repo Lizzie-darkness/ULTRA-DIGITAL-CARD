@@ -11,13 +11,13 @@ export interface ExecutiveProfile {
 }
 
 export const corporateLinks = {
-  instagram: '',
-  facebook: '',
-  website: '',
+  instagram: 'https://www.instagram.com/ultrabrandsmx/',
+  facebook: 'https://www.facebook.com/ultrabrandsmx',
+  website: 'https://ultrabrands.mx/',
 } as const;
 
 export const profiles: readonly ExecutiveProfile[] = [
-  { id: '001', name: 'Johan Rodríguez', whatsapp: '', active: true },
+  { id: '001', name: 'Johan Rodríguez', whatsapp: '525519160969', active: true },
   { id: '002', name: 'Ejecutivo de prueba 02', whatsapp: '', active: true },
   { id: '003', name: 'Ejecutivo de prueba inactivo', whatsapp: '', active: false },
 ];

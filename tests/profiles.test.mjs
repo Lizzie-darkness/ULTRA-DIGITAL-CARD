@@ -25,6 +25,17 @@ test('enlaces corporativos aceptan únicamente HTTPS sin credenciales', () => {
   assert.equal(safeHttps('https://example.com/contacto'), 'https://example.com/contacto');
   for (const url of ['', 'javascript:alert(1)', 'http://example.com', 'https://a:b@example.com']) assert.equal(safeHttps(url), '');
 });
-test('perfil sin datos conserva los cuatro enlaces deshabilitados', () => {
-  assert.deepEqual(contactLinks(profiles[0]), {whatsapp:'',instagram:'',facebook:'',website:''});
+test('Johan tiene sus cuatro destinos de contacto', () => {
+  assert.deepEqual(contactLinks(selectProfile('?id=001')), {
+    whatsapp: 'https://wa.me/525519160969',
+    instagram: 'https://www.instagram.com/ultrabrandsmx/',
+    facebook: 'https://www.facebook.com/ultrabrandsmx',
+    website: 'https://ultrabrands.mx/',
+  });
+});
+test('el perfil ficticio comparte redes pero no hereda WhatsApp de Johan', () => {
+  const demo = contactLinks(selectProfile('?id=002'));
+  const johan = contactLinks(selectProfile('?id=001'));
+  assert.equal(demo.whatsapp, '');
+  assert.deepEqual({...demo, whatsapp: johan.whatsapp}, johan);
 });
