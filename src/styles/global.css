@@ -1,8 +1,34 @@
 @font-face{font-family:Founders;src:url('/fonts/FoundersGrotesk-Regular.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:Founders;src:url('/fonts/FoundersGrotesk-Medium.otf') format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:Founders;src:url('/fonts/FoundersGrotesk-Bold.otf') format('opentype');font-weight:700;font-display:swap}
-:root{color-scheme:dark;--accent:#FD1C0D;--bg:#1E1E1E;--ink:#E6E6E6;--warm:#F65609;--gutter:clamp(20px,6.15vw,120px);--vertical:clamp(24px,4svh,80px);--content: min(100%,520px);font-family:Founders,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box}html{min-width:0}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(var(--vertical),env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(var(--vertical),env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:var(--bg);isolation:isolate}
+:root {
+  color-scheme: dark;
+  --accent: #FD1C0D;
+  --bg: #1E1E1E;
+  --ink: #E6E6E6;
+  --warm: #F65609;
+  --gutter: clamp(20px, 6.15vw, 120px);
+  --vertical: clamp(24px, 4svh, 80px);
+  font-family: Founders, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html { min-width: 0; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  /* Mantener los dos márgenes iguales incluso con el notch a un lado. */
+  --safe-gutter: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  padding-inline: var(--safe-gutter);
+  padding-block: max(var(--vertical), env(safe-area-inset-top, 0px)) max(var(--vertical), env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  isolation: isolate;
+}
 /* Fondo ULTRA — SVG de marca intacto. Ambas curvas alcanzan el eje
    horizontal de la ventana a la mitad del ciclo y regresan a sus esquinas. */
 .ambient {
@@ -120,12 +146,166 @@
 @media (min-width: 1600px) { .ambient { --halo-period: 126s; } }
 @media (min-width: 2200px) { .ambient { --halo-period: 160s; } }
 @media (min-width: 3200px) { .ambient { --halo-period: 220s; } }
-.card{width:var(--content);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.4svh,42px);text-align:center}.card header{width:100%;display:flex;justify-content:center}.brand{display:block;width:clamp(146px,42vw,220px);max-width:100%;height:auto;object-fit:contain}.identity{width:100%;min-width:0;animation:enter .65s ease both}h1{font-size:clamp(36px,10vw,68px);font-weight:700;line-height:1;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere;margin:0}.links{display:grid;gap:clamp(10px,1.7svh,18px);width:100%;min-width:0}.glass{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto 1px minmax(0,1fr);align-items:center;gap:clamp(9px,3vw,16px);min-height:clamp(52px,8svh,72px);padding:7px clamp(12px,3.8vw,23px);border-radius:100px;border:1px solid #fd1c0d99;background:linear-gradient(155deg,#e6e6e64a,#e6e6e612 36%,#1e1e1ed9 65%,#fd1c0d35);box-shadow:inset 0 1px 3px #e6e6e680,inset 0 -3px 13px #fd1c0d55,0 0 14px #fd1c0d35,0 6px 16px #0004;color:var(--ink);text-decoration:none;font-size:clamp(18px,4.7vw,24px);font-weight:500;line-height:1.1;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent;text-align:left}.glass::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 24%,#e6e6e60c 37%,#e6e6e670 49%,#e6e6e613 58%,transparent 74%);transform:translateX(-125%);animation:shine 8s ease-in-out infinite;animation-delay:var(--delay);pointer-events:none}.glass::after{content:"";position:absolute;top:1px;right:12%;width:28%;height:1px;border-radius:50%;background:#e6e6e6;box-shadow:0 0 7px 1px #e6e6e6;opacity:.8;pointer-events:none}.glass:focus-visible{outline:2px solid var(--ink);outline-offset:4px}.glass:active{transform:scale(.98)}.glass[aria-disabled=true]{cursor:default}.symbol{display:grid;place-items:center;width:clamp(34px,10vw,46px);aspect-ratio:1;border-radius:12px;border:1px solid #e6e6e655;background:linear-gradient(140deg,#e6e6e628,#e6e6e603);box-shadow:inset 0 1px 3px #e6e6e677}.symbol svg{width:58%;height:58%}.separator{height:65%;width:1px;background:#e6e6e640}.glass>span:last-child{overflow-wrap:anywhere}footer{font-weight:700;font-size:clamp(17px,4.3vw,24px);line-height:1.2;text-wrap:balance;margin:0}footer span{color:var(--accent)}
-@media(hover:hover){.glass[href]:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:inset 0 2px 4px #e6e6e699,0 0 22px #fd1c0d85}}
-@media(min-width:600px){:root{--gutter:clamp(48px,6vw,120px)}}
-@media(min-width:1024px){.card{width:min(100%,440px)}}
-@media(max-height:760px){.card{gap:clamp(14px,2.6svh,24px)}.brand{width:clamp(132px,36vw,176px)}h1{font-size:clamp(32px,8vw,52px)}.glass{min-height:52px}.symbol{width:34px}.links{gap:10px}}
-@media(orientation:landscape) and (max-height:550px) and (min-width:650px){.card{width:min(100%,780px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,64px);row-gap:16px;align-items:center}.card header{grid-column:1;grid-row:1}.identity{grid-column:1;grid-row:2}.links{grid-column:2;grid-row:1/4}.card footer{grid-column:1;grid-row:3}.brand{width:160px}}
+/* Retícula editorial — eje único, márgenes simétricos y botones iguales.
+   La zona útil del logo se separa del nombre, no su mesa de trabajo transparente. */
+[hidden] { display: none !important; }
+.card {
+  --logo-width: clamp(146px, 42vw, 220px);
+  --icon-size: clamp(34px, 10vw, 46px);
+  --button-padding: clamp(12px, 3.8vw, 23px);
+  --button-gap: clamp(6px, 2vw, 14px);
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.5svh, 40px);
+  text-align: center;
+}
+.card header {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand {
+  display: block;
+  width: var(--logo-width);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* El arte visible ocupa ~22.5% del ancho de su SVG.
+     Compensar el aire vertical de su viewBox sin editar el archivo maestro. */
+  margin-block: calc(var(--logo-width) * -.085);
+}
+.identity {
+  width: 100%;
+  min-width: 0;
+  animation: enter .65s ease both;
+}
+h1 {
+  font-size: clamp(36px, 10vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+#profile-status { margin: 0; font-size: clamp(16px, 4vw, 20px); line-height: 1.45; overflow-wrap: anywhere; }
+.links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 1.7svh, 18px);
+  width: 100%;
+  min-width: 0;
+}
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  /* Espejo de las columnas de icono y separador: el texto queda en el eje exacto. */
+  grid-template-columns: var(--icon-size) 1px minmax(0, 1fr) 1px var(--icon-size);
+  align-items: center;
+  gap: var(--button-gap);
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(52px, 8svh, 72px);
+  padding: 7px var(--button-padding);
+  border-radius: 100px;
+  border: 1px solid #fd1c0d99;
+  background: linear-gradient(155deg,#e6e6e64a,#e6e6e612 36%,#1e1e1ed9 65%,#fd1c0d35);
+  box-shadow: inset 0 1px 3px #e6e6e680,inset 0 -3px 13px #fd1c0d55,0 0 14px #fd1c0d35,0 6px 16px #0004;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(18px, 4.7vw, 24px);
+  font-weight: 500;
+  line-height: 1.1;
+  transition: transform .2s,box-shadow .2s,border-color .2s;
+  -webkit-tap-highlight-color: transparent;
+  text-align: center;
+}
+.glass::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 24%,#e6e6e60c 37%,#e6e6e670 49%,#e6e6e613 58%,transparent 74%);transform:translateX(-125%);animation:shine 8s ease-in-out infinite;animation-delay:var(--delay);pointer-events:none}
+.glass::after{content:"";position:absolute;top:1px;right:12%;width:28%;height:1px;border-radius:50%;background:#e6e6e6;box-shadow:0 0 7px 1px #e6e6e6;opacity:.8;pointer-events:none}
+.glass:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.glass:active{transform:scale(.98)}
+.glass[aria-disabled=true]{cursor:default}
+.symbol {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid #e6e6e655;
+  background: linear-gradient(140deg,#e6e6e628,#e6e6e603);
+  box-shadow: inset 0 1px 3px #e6e6e677;
+}
+.symbol svg { display: block; width: 58%; height: 58%; }
+.separator { height: 65%; width: 1px; align-self: center; background: #e6e6e640; }
+.glass .contact-label {
+  display: block;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+footer {
+  width: 100%;
+  min-width: 0;
+  font-weight: 700;
+  font-size: clamp(17px, 4.3vw, 24px);
+  line-height: 1.2;
+  text-wrap: balance;
+  text-align: center;
+  margin: 0;
+}
+footer span { color: var(--accent); }
+@media (hover: hover) {
+  .glass[href]:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:inset 0 2px 4px #e6e6e699,0 0 22px #fd1c0d85}
+}
+@media (min-width: 1024px) { .card { max-width: 440px; } }
+@media (max-height: 760px) {
+  .card {
+    --logo-width: clamp(132px, 36vw, 176px);
+    --icon-size: 34px;
+    gap: clamp(16px, 2.8svh, 25px);
+  }
+  h1 { font-size: clamp(32px, 8vw, 52px); }
+  .glass { min-height: 52px; }
+  .links { gap: 10px; }
+}
+@media (max-width: 359px) {
+  .card { --icon-size: 30px; --button-padding: 10px; --button-gap: 6px; }
+}
+/* En horizontal, repartir las cuatro acciones y la identidad en dos columnas.
+   Un QR inválido conserva su mensaje centrado, sin una columna vacía. */
+@media (orientation: landscape) and (max-height: 550px) and (min-width: 560px) {
+  .card:has(> .links:not([hidden])) {
+    --logo-width: 160px;
+    --icon-size: 34px;
+    display: grid;
+    max-width: 780px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(20px, 4vw, 48px);
+    row-gap: 16px;
+    align-items: center;
+    justify-items: center;
+  }
+  .card:has(> .links:not([hidden])) header { grid-column: 1; grid-row: 1; }
+  .card:has(> .links:not([hidden])) .identity { grid-column: 1; grid-row: 2; }
+  .card:has(> .links:not([hidden])) .links { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .card:has(> .links:not([hidden])) footer { grid-column: 1; grid-row: 3; }
+  .card:has(> .links:not([hidden])) h1 { font-size: clamp(30px, 5vw, 48px); }
+  .card:has(> .links:not([hidden])) footer { font-size: clamp(17px, 2.2vw, 22px); }
+}
+@media (orientation: landscape) and (max-height: 550px) and (min-width: 560px) and (max-width: 759px) {
+  .card:has(> .links:not([hidden])) { --icon-size: 30px; --button-padding: 12px; --button-gap: 6px; }
+  .card:has(> .links:not([hidden])) .glass { font-size: 18px; }
+}
 @keyframes shine{0%,35%{transform:translateX(-125%)}65%,100%{transform:translateX(125%)}}
 /* Centro exacto al 50%, recorrido simétrico, inicio y final idénticos. */
 @keyframes halo-sweep-top {
@@ -175,26 +355,3 @@
 }
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-
-/* V0.4: conservar la retícula y retirar la línea entre logo y nombre. */
-[hidden] { display: none !important; }
-#profile-status { margin: 0; font-size: clamp(16px, 4vw, 20px); line-height: 1.45; }
-.card { gap: clamp(24px, 3.5svh, 40px); }
-.card header { align-items: center; }
-.glass {
-  grid-template-columns: clamp(34px, 10vw, 46px) 1px minmax(0, 1fr) clamp(34px, 10vw, 46px) 1px;
-  column-gap: clamp(6px, 2vw, 14px);
-}
-.glass .contact-label { text-align: center; min-width: 0; }
-@media (max-width: 359px) {
-  .glass { grid-template-columns: 30px 1px minmax(0, 1fr) 30px 1px; padding-inline: 10px; }
-  .symbol { width: 30px; }
-}
-@media (max-height: 760px) {
-  .card { gap: clamp(16px, 2.8svh, 25px); }
-  .glass { grid-template-columns: 34px 1px minmax(0, 1fr) 34px 1px; }
-}
-@media (max-width: 359px) and (max-height: 760px) {
-  .glass { grid-template-columns: 30px 1px minmax(0, 1fr) 30px 1px; }
-}
