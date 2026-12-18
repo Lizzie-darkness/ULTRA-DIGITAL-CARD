@@ -118,7 +118,9 @@ body {
   .ambient { container-type: inline-size; }
   .orb { --halo-center: 50cqw; }
 }
-@media (min-width: 600px) and (max-width: 1023px) {
+/* Tablets y plegables abiertos, incluido iPad Pro en vertical. */
+@media (min-width: 600px) and (max-width: 1023px),
+       (orientation: portrait) and (min-width: 600px) {
   .ambient {
     --halo-top-visible: 21%;
     --halo-bottom-visible: 29%;
@@ -344,7 +346,13 @@ footer span { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .glass[href]:hover, .glass[href]:active, .glass[href].is-pressed { transform: none; }
 }
-@media (min-width: 1024px) { .card { max-width: 440px; } }
+/* El ancho de escritorio no debe comprimir una tablet en vertical.
+   El nombre de Johan cabe en el eje de 440px con Founders a 64px;
+   los nombres largos conservan el salto de línea natural. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .card { max-width: 440px; }
+  h1 { font-size: clamp(36px, 10vw, 64px); }
+}
 @media (max-height: 760px) {
   .card {
     --logo-width: clamp(132px, 36vw, 176px);
