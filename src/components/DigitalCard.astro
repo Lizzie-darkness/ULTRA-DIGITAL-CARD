@@ -19,8 +19,8 @@ const links = [
 </head>
 <body>
   <div class="ambient ambient-video" aria-hidden="true">
-    <div class="orb orb-a"></div><div class="orb orb-b"></div>
-    <video class="background-video" muted loop playsinline preload="none" tabindex="-1"
+    <img class="background-poster" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/animation/ultra-background-v2.jpg`} alt="" width="720" height="1280" fetchpriority="high" />
+    <video class="background-video" autoplay muted loop playsinline preload="none" tabindex="-1"
       data-src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/animation/ultra-background-v2.mp4`}>
     </video>
   </div>

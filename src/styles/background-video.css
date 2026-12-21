@@ -1,5 +1,5 @@
-/* V2 — video proporcionado por ULTRA. No altera la retícula. */
-.ambient-video .orb, .ambient-video .orb::after { animation: none; }
+/* V2 — video y fotograma del video, nunca utiliza los halos de V1. */
+.ambient-video .background-poster,
 .ambient-video .background-video {
   position: absolute;
   inset: 0;
@@ -8,13 +8,10 @@
   display: block;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
   pointer-events: none;
 }
+.ambient-video .background-video { opacity: 0; }
 .ambient-video.video-ready .background-video { opacity: 1; }
-.ambient-video.video-ready .orb { visibility: hidden; }
-/* Respaldo estático si el navegador bloquea la reproducción automática. */
 @media (prefers-reduced-motion: reduce) {
   .ambient-video .background-video { display: none; }
-  .ambient-video.video-ready .orb { visibility: visible; }
 }

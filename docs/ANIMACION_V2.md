@@ -4,7 +4,7 @@ Rama de comparación: `feature/animacion-v2`, sin cambios en main ni develop.
 
 - Video proporcionado por el equipo: 1080 × 1920, 30 fps, 10 s, H.264, sin audio. Optimizado para web sin cambiar resolución, duración ni movimiento: de 12.6 MB a 1.4 MB.
 - Reproducción silenciosa, inline y en bucle. El fondo ocupa el viewport sin deformación (`object-fit: cover`); en tablet y escritorio se recorta el encuadre vertical original.
-- Halos anteriores estáticos como respaldo al cargar, si el navegador bloquea la reproducción o hay preferencia por movimiento reducido.
+- Fotograma del propio video como respaldo durante la carga, si el navegador bloquea la reproducción o hay preferencia por movimiento reducido. La V2 nunca muestra los halos de la V1.
 - Identidad, botones, márgenes, perfiles y QR sin cambios. Barra de desarrollo de Astro desactivada para revisión.
 
 ## Prueba local
