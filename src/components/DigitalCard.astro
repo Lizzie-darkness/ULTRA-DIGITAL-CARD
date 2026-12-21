@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/background-video.css';
 import ContactIcon from './ContactIcon.astro';
 const links = [
   ['WhatsApp', 'whatsapp'],
@@ -17,7 +18,12 @@ const links = [
   <title>ULTRA Digital Card</title>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+  <div class="ambient ambient-video" aria-hidden="true">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div>
+    <video class="background-video" muted loop playsinline preload="none" tabindex="-1"
+      data-src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/animation/ultra-background-v2.mp4`}>
+    </video>
+  </div>
   <main class="card">
     <header><img class="brand" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/logo-ultra.svg`} alt="ULTRA" width="1920" height="801" /></header>
     <section class="identity">
@@ -38,6 +44,29 @@ const links = [
 
 <script>
   import { selectProfile, contactLinks, type ContactKind } from '../data/profiles';
+
+  // La animación es decorativa; no debe condicionar ni bloquear los perfiles.
+  const background = document.querySelector<HTMLVideoElement>('.background-video');
+  if (background) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ambient = background.closest('.ambient-video');
+    background.addEventListener('playing', () => ambient?.classList.add('video-ready'));
+    background.addEventListener('error', () => ambient?.classList.remove('video-ready'));
+    const updateMotion = () => {
+      if (motion.matches) {
+        background.pause();
+        ambient?.classList.remove('video-ready');
+        return;
+      }
+      background.muted = true;
+      if (!background.getAttribute('src') && background.dataset.src) {
+        background.src = background.dataset.src;
+      }
+      background.play().catch(() => ambient?.classList.remove('video-ready'));
+    };
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  }
 
   const profile = selectProfile(window.location.search);
   const name = document.querySelector<HTMLHeadingElement>('#profile-name');
