@@ -28,7 +28,7 @@ const links = [
     <header><img class="brand" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/logo-ultra.svg`} alt="ULTRA" width="1920" height="801" /></header>
     <section class="identity">
       <h1 id="profile-name" hidden={!initialProfile}>{initialProfile?.name}</h1>
-      <p id="profile-status" role="status" hidden={!!initialProfile}>{isStaticProfile ? 'Perfil no disponible. Verifica el QR de tu ejecutivo.' : 'Abre la tarjeta desde el QR de tu ejecutivo. Activa JavaScript para visualizar su perfil.'}</p>
+      <p id="profile-status" role="status" hidden={!!initialProfile}>{isStaticProfile ? 'Perfil no disponible. Verifica el QR de tu ejecutivo.' : 'Abre el enlace personalizado de tu ejecutivo.'}</p>
     </section>
     <nav id="profile-links" class="links" aria-label="Contacto" hidden={!initialProfile}>
       {links.map(([label, kind]) => {
@@ -76,7 +76,9 @@ const links = [
       name.hidden = false;
       nav.hidden = false;
     } else {
-      status.textContent = 'Perfil no disponible. Verifica el QR de tu ejecutivo.';
+      status.textContent = new URLSearchParams(window.location.search).has('id')
+        ? 'Perfil no disponible. Verifica el QR de tu ejecutivo.'
+        : 'Abre el enlace personalizado de tu ejecutivo.';
     }
   }
 

@@ -1,26 +1,25 @@
-# ULTRA Digital Card V1 | Publicación y mantenimiento
+# ULTRA Digital Card V1 | Publicación en /contacto/ y mantenimiento
 
 ## 1. Paquetes de entrega
 - **Código fuente**: proyecto Astro + TypeScript, CSS, activos, fuentes originales, pruebas, documentación y lockfile. Abrir en VS Code; no contiene node_modules ni credenciales.
-- **Publicación cPanel**: contenido de dist/, listo para alojamiento web estático, con index.html en el nivel superior del ZIP. Incluye tipografías y recursos locales. No necesita Node, npm, PHP ni base de datos en el servidor.
-- El código de referencia se mantiene en main de Lizzie-darkness/ULTRA-DIGITAL-CARD. La rama feature/animacion-v2 no forma parte de esta entrega.
+- **Publicación cPanel**: contenido de dist/, listo para alojamiento web estático dentro de /contacto/, con index.html en el nivel superior del ZIP. Incluye tipografías y recursos locales. No necesita Node, npm, PHP ni base de datos en el servidor.
+- Este build alternativo se mantiene en deploy/contacto-subfolder de Lizzie-darkness/ULTRA-DIGITAL-CARD; main sigue siendo el build para raíz. La rama feature/animacion-v2 no forma parte de esta entrega.
 
 ## 2. Publicar desde cPanel (proveedor)
-1. Confirmar el dominio o subdominio definitivo, con HTTPS. En **Dominios (Domains)** localizar la raíz documental (Document Root) que corresponde al sitio. Recomendamos un dominio/subdominio con raíz independiente para no alterar otras webs. No asumir que la carpeta es public_html: consultar la configuración real.
-2. Hacer un respaldo de los archivos y configuración existentes. Si otra web usa esa raíz, solicitar una raíz independiente; no sobrescribirla.
-3. En **Administrador de archivos (File Manager)** entrar a esa raíz. Subir el ZIP de publicación y extraerlo allí. Comprobar que index.html, 404.html, _astro/, assets/, contacto/, fonts/ y licenses/ queden al mismo nivel; no dentro de otra carpeta dist/ o del nombre del ZIP. Borrar el ZIP del directorio público una vez extraído.
-4. Comprobar que el servidor entrega index.html al entrar a cada carpeta. En Apache/LiteSpeed, si se requiere y el hosting admite estas directivas, el proveedor puede integrar al .htaccess existente (sin reemplazar reglas ajenas):
+1. Confirmar el dominio HTTPS y su raíz documental en cPanel > Dominios. La variante se aloja en la subcarpeta `contacto/`, no en la raíz de la web.
+2. Respaldar cualquier contenido previo de la carpeta contacto. No modificar la página principal ni otras carpetas; si contacto ya es una sección de la web con contenido propio, acuerda otra ubicación o configura un dominio dedicado.
+3. Extraer el ZIP **dentro de contacto/**, sin agregar otro nivel. Deben quedar: index.html, 404.html, _astro/, assets/, fonts/, licenses/ y las tres carpetas oscar-gomez/, adriana-martinez/ y yonatan-garnica/. Retirar el ZIP de la carpeta pública.
+4. El servidor debe servir index.html al abrir cada carpeta. En Apache/LiteSpeed, si es necesario y está permitido, integrar en el .htaccess específico de contacto, sin sobrescribir reglas ajenas:
 
     ```apache
     DirectoryIndex index.html
-    ErrorDocument 404 /404.html
+    ErrorDocument 404 /contacto/404.html
     ```
 
-   No agregar estas directivas si ya están configuradas. Si el hosting no permite .htaccess, configurar los equivalentes en el panel/servidor. No aplicar una redirección global a index.html: las rutas permanentes son páginas estáticas distintas y los perfiles inválidos deben conservar HTTP 404.
-5. En **SSL/TLS Status** comprobar el certificado para el dominio seleccionado (AutoSSL si el proveedor lo tiene habilitado). Habilitar redirección HTTPS según la configuración del dominio. No editar DNS sin autorización del responsable.
-6. Abrir las tres rutas reales y verificar logo, fuentes, halos, botones, ausencia de barra de desarrollo; probar en móvil y escritorio. Revisar también que un slug inexistente devuelva 404. Verificar que no haya errores 404 de recursos.
+   Si la web principal usa reglas CMS que interceptan /contacto/, el proveedor debe excluir esa carpeta o servirla de forma independiente. Verificar HTTPS. No aplicar fallback global al index de la web.
+5. Abrir /contacto/oscar-gomez/, /contacto/adriana-martinez/ y /contacto/yonatan-garnica/. Abrir /contacto/ muestra una instrucción para usar el enlace personalizado, no un perfil. Comprobar logos, fuentes, botones y error 404. 
 
-**Importante:** el build está configurado para la raíz de un dominio o subdominio. Si el proveedor necesita montarlo dentro de una subcarpeta de otra web, ajustar antes base en Astro y las rutas absolutas de assets/fonts; recompilar y volver a probar. No subir el código fuente, .git, node_modules ni el ZIP a la web pública.
+**Importante:** no mezclar el ZIP de raíz con esta variante. No publicar el código fuente. Para un nombre de carpeta diferente, cambiar `base` en astro.config.mjs y recompilar.
 
 ## 3. Rutas para el responsable de QR
 | Ejecutivo | Ruta permanente | ID interno |
@@ -51,7 +50,7 @@ npm audit
 npm run build
 npm run preview
 ```
-En Windows con mise, anteponer mise exec --. Consultar el puerto que indique Astro. El build verifica las tres fuentes antes de compilar. Para subir una actualización, respaldar la versión existente y desplegar todo el nuevo dist/ en la raíz dedicada; retirar archivos de perfiles que ya no existan, de forma controlada. Conservar copia de la versión anterior para reversión. No editar directamente los archivos generados.
+En Windows con mise, anteponer mise exec --. Consultar el puerto que indique Astro. El build verifica las tres fuentes antes de compilar. Para subir una actualización, respaldar la versión existente y desplegar todo el nuevo dist/ en la carpeta contacto dedicada; retirar archivos de perfiles que ya no existan, de forma controlada. Conservar copia de la versión anterior para reversión. No editar directamente los archivos generados.
 
 ## 6. Alcance y cierre
 Diseño y responsive aprobados por ULTRA; build estático, 6 pruebas automatizadas y 93 casos responsive en Chromium comprobados en la revisión. La auditoría no detectó vulnerabilidades en la fecha de verificación; repetir antes de actualizaciones. Se comprobó la correspondencia de los destinos por URL; no se enviaron mensajes de prueba. El proveedor debe verificar dominio, HTTPS, navegador/dispositivo y destinos reales al publicar. No se configuró alojamiento o dominio. No se generaron QR.

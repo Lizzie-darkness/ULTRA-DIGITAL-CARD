@@ -1,6 +1,6 @@
 ---
-import DigitalCard from '../../components/DigitalCard.astro';
-import { profiles } from '../../data/profiles';
+import DigitalCard from '../components/DigitalCard.astro';
+import { profiles } from '../data/profiles';
 
 export function getStaticPaths() {
   return profiles.filter(profile => profile.active).map(profile => ({

@@ -1,4 +1,6 @@
-# ULTRA Digital Card · V1 — entrega
+# ULTRA Digital Card · V1 — despliegue en /contacto/
+
+**Variante de publicación en una web existente:** esta rama conserva las tres URLs originales, pero el ZIP se extrae exclusivamente dentro de la carpeta `contacto/` del dominio. Para desplegar en la raíz de un dominio dedicado, usar `main`.
 
 V1 visual aprobada: fondo ULTRA animado mediante CSS/SVG, botones glass, tipografía y retícula originales. La propuesta de video V2 permanece independiente en `feature/animacion-v2`.
 
@@ -43,7 +45,7 @@ npm run build
 npm run preview
 ```
 
-Entregar el código del repositorio, su lockfile y la carpeta `dist/` generada con las tres fuentes oficiales. Publicar el contenido de `dist/` en la raíz de un dominio HTTPS que sirva índices de carpetas (`index.html`) y configure la página de error `404.html`. Si se utiliza una subruta, ajustar antes las URLs de recursos CSS y probar el build en ese entorno.
+Entregar el código del repositorio, su lockfile y la carpeta `dist/` generada con las tres fuentes oficiales. Publicar el contenido de `dist/` directamente en la subcarpeta `contacto/` de la raíz documental del dominio HTTPS, sin anidar otra carpeta. El build usa base `/contacto`, con índices de carpetas y página 404 en `/contacto/404.html`. No sobrescribir ni cambiar el index de la web principal. Para otra subruta, ajustar la base y verificar el despliegue.
 
 No publicar `node_modules/`, `.git/`, ni datos privados. La V1 no requiere procesos Node en el servidor; Node se usa para compilar. Mantén control de versiones de todos los perfiles y no cambies las rutas ya impresas.
 

@@ -1,2 +1,2 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ output: 'static', devToolbar: { enabled: false } });
+export default defineConfig({ output: 'static', base: '/contacto', devToolbar: { enabled: false } });
