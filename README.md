@@ -14,7 +14,7 @@ Una plantilla Astro estática, tres perfiles en `src/data/profiles.ts`. El build
 
 Los QR deben apuntar a estas rutas bajo el dominio HTTPS definitivo del proveedor. No reutilizar los IDs 001–003 de revisión: se retiraron junto con sus perfiles ficticios. Los alias `/contacto/?id=004`, `005`, `006` funcionan, pero no son las URLs recomendadas para impresión. Un ID desconocido o repetido nunca muestra el contacto de otro ejecutivo; los slugs desconocidos deben responder con `404.html`.
 
-Las redes corporativas se administran una sola vez en `corporateLinks`. El WhatsApp es individual. No editar un slug/ID después de imprimir el QR. Para altas/bajas, editar el módulo de perfiles, ejecutar pruebas y recompilar.
+Las redes corporativas se administran una sola vez en `corporateLinks`. El WhatsApp es individual. No editar un slug/ID después de imprimir el QR. Para altas/bajas, editar el módulo de perfiles, actualizar la lista `expected` y las aserciones de estado en `tests/profiles.test.mjs` en función de los perfiles aprobados, ejecutar pruebas y recompilar.
 
 **Privacidad:** los nombres y teléfonos comerciales se publican en HTML/JS; solo incluir datos autorizados para difusión. Retirar los datos de los perfiles dados de baja si ya no deben publicarse.
 
@@ -34,7 +34,7 @@ Si Node se administra con mise en Windows, anteponer `mise exec --` a cada coman
 
 ### Tipografías de marca
 
-Las fuentes Founders Grotesk no se incluyen en Git por licencia. Copiar **Regular, Medium y Bold** desde los archivos de marca autorizados a `public/fonts/` (ver LEEME.txt). Confirmar que la licencia permite publicación web y entrega al proveedor. El build verifica las tres fuentes antes de compilar para evitar una entrega con fallback tipográfico. No publicar las fuentes sin autorización.
+Las tres fuentes oficiales Founders Grotesk (**Regular, Medium y Bold**) se entregan dentro de los ZIP de código fuente y publicación. Los archivos binarios se mantienen fuera de Git; al clonar el repositorio, copiar los tres OTF desde el paquete de código fuente a `public/fonts/`. La compilación verifica que estén presentes para evitar fallbacks tipográficos.
 
 ## Compilación y entrega al proveedor
 
@@ -43,7 +43,7 @@ npm run build
 npm run preview
 ```
 
-Entregar el código del repositorio, su lockfile y la carpeta `dist/` generada con las fuentes web autorizadas. Publicar el contenido de `dist/` en la raíz de un dominio HTTPS que sirva índices de carpetas (`index.html`) y configure la página de error `404.html`. Si se utiliza una subruta, ajustar antes las URLs de recursos CSS y probar el build en ese entorno.
+Entregar el código del repositorio, su lockfile y la carpeta `dist/` generada con las tres fuentes oficiales. Publicar el contenido de `dist/` en la raíz de un dominio HTTPS que sirva índices de carpetas (`index.html`) y configure la página de error `404.html`. Si se utiliza una subruta, ajustar antes las URLs de recursos CSS y probar el build en ese entorno.
 
 No publicar `node_modules/`, `.git/`, ni datos privados. La V1 no requiere procesos Node en el servidor; Node se usa para compilar. Mantén control de versiones de todos los perfiles y no cambies las rutas ya impresas.
 
@@ -55,4 +55,4 @@ No publicar `node_modules/`, `.git/`, ni datos privados. La V1 no requiere proce
 - `docs/RESPONSIVE_QA.md`: matriz de tamaños y criterios.
 - `docs/ENTREGA_V1.md`: checklist de handoff, pruebas y pendientes externos.
 
-Antes de imprimir QR: confirmar dominio definitivo, validar los tres WhatsApp y el hosting de producción con el proveedor, aprobar licencia de fuentes.
+El hosting y dominio definitivos, la configuración en cPanel y la generación de QR corresponden al proveedor/equipo responsable de publicación; no forman parte de esta entrega frontend. Consultar [PUBLICACION_CPANEL.md](docs/PUBLICACION_CPANEL.md). Los destinos de WhatsApp corresponden a la lista confirmada y se verificaron por URL; el proveedor debe comprobar el funcionamiento en producción.

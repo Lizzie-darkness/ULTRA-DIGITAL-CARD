@@ -1,1 +1,1 @@
-Copiar desde tu ZIP original FoundersGrotesk-Regular.otf, FoundersGrotesk-Medium.otf y FoundersGrotesk-Bold.otf. Verificar licencia web antes de publicar. No se incluyen fuentes en este parche.
+Fuentes oficiales ULTRA: FoundersGrotesk-Regular.otf, FoundersGrotesk-Medium.otf y FoundersGrotesk-Bold.otf. Incluidas en ambos paquetes de entrega. Para una copia de Git, copiar los tres archivos OTF a esta carpeta desde el paquete de código fuente.
