@@ -1,6 +1,12 @@
 ---
 import '../styles/global.css';
 import ContactIcon from './ContactIcon.astro';
+import { contactLinks, type ExecutiveProfile } from '../data/profiles';
+
+interface Props { profile?: ExecutiveProfile | null; }
+const initialProfile = Astro.props.profile;
+const isStaticProfile = initialProfile !== undefined;
+const initialLinks = initialProfile ? contactLinks(initialProfile) : undefined;
 const links = [
   ['WhatsApp', 'whatsapp'],
   ['Instagram', 'instagram'],
@@ -14,22 +20,28 @@ const links = [
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1E1E1E" />
-  <title>ULTRA Digital Card</title>
+  <title>{initialProfile ? `${initialProfile.name} | ULTRA` : 'ULTRA Digital Card'}</title>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
-  <main class="card">
+  <main class="card" data-static-profile={isStaticProfile ? 'true' : 'false'}>
     <header><img class="brand" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/logo-ultra.svg`} alt="ULTRA" width="1920" height="801" /></header>
     <section class="identity">
-      <h1 id="profile-name" hidden></h1>
-      <p id="profile-status" role="status">Abre la tarjeta desde el QR de tu ejecutivo. Activa JavaScript para visualizar su perfil.</p>
+      <h1 id="profile-name" hidden={!initialProfile}>{initialProfile?.name}</h1>
+      <p id="profile-status" role="status" hidden={!!initialProfile}>{isStaticProfile ? 'Perfil no disponible. Verifica el QR de tu ejecutivo.' : 'Abre la tarjeta desde el QR de tu ejecutivo. Activa JavaScript para visualizar su perfil.'}</p>
     </section>
-    <nav id="profile-links" class="links" aria-label="Contacto" hidden>
-      {links.map(([label, kind]) => (
-        <a class="glass" aria-disabled="true" data-contact={kind}><span class="symbol" aria-hidden="true"><ContactIcon name={kind} /></span>
-          <span class="contact-label">{label}</span>
-          <span class="contact-arrow" aria-hidden="true"><ContactIcon name="arrow-up-right" /></span></a>
-      ))}
+    <nav id="profile-links" class="links" aria-label="Contacto" hidden={!initialProfile}>
+      {links.map(([label, kind]) => {
+        const href = initialLinks?.[kind] || undefined;
+        return (
+          <a class="glass" href={href} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined}
+            aria-disabled={href ? undefined : 'true'} data-contact={kind}>
+            <span class="symbol" aria-hidden="true"><ContactIcon name={kind} /></span>
+            <span class="contact-label">{label}</span>
+            <span class="contact-arrow" aria-hidden="true"><ContactIcon name="arrow-up-right" /></span>
+          </a>
+        );
+      })}
     </nav>
     <footer>Makers make it happen<span>.</span></footer>
   </main>
@@ -39,38 +51,42 @@ const links = [
 <script>
   import { selectProfile, contactLinks, type ContactKind } from '../data/profiles';
 
-  const profile = selectProfile(window.location.search);
+  const card = document.querySelector<HTMLElement>('.card');
   const name = document.querySelector<HTMLHeadingElement>('#profile-name');
   const status = document.querySelector<HTMLParagraphElement>('#profile-status');
   const nav = document.querySelector<HTMLElement>('#profile-links');
 
-  if (profile && name && status && nav) {
-    name.textContent = profile.name;
-    document.title = `${profile.name} | ULTRA`;
-    const links = contactLinks(profile);
-    nav.querySelectorAll<HTMLAnchorElement>('a[data-contact]').forEach(anchor => {
-      const kind = anchor.dataset.contact as ContactKind;
-      const href = links[kind];
-      if (href) {
+  // Las rutas por slug contienen su perfil en el HTML generado. El query
+  // permanece disponible como alias técnico, sin sobrescribir el perfil del slug.
+  if (card?.dataset.staticProfile !== 'true' && name && status && nav) {
+    const profile = selectProfile(window.location.search);
+    if (profile) {
+      name.textContent = profile.name;
+      document.title = `${profile.name} | ULTRA`;
+      const links = contactLinks(profile);
+      nav.querySelectorAll<HTMLAnchorElement>('a[data-contact]').forEach(anchor => {
+        const href = links[anchor.dataset.contact as ContactKind];
+        if (!href) return;
         anchor.href = href;
         anchor.target = '_blank';
         anchor.rel = 'noopener noreferrer';
         anchor.removeAttribute('aria-disabled');
-
-        // FX táctil/teclado breve, incluso cuando la pulsación es muy rápida.
-        // No cancelar el evento ni retrasar la apertura del enlace.
-        let releaseTimer: number | undefined;
-        anchor.addEventListener('click', () => {
-          anchor.classList.add('is-pressed');
-          window.clearTimeout(releaseTimer);
-          releaseTimer = window.setTimeout(() => anchor.classList.remove('is-pressed'), 420);
-        });
-      }
-    });
-    status.hidden = true;
-    name.hidden = false;
-    nav.hidden = false;
-  } else if (status) {
-    status.textContent = 'Perfil no disponible. Verifica el QR de tu ejecutivo.';
+      });
+      status.hidden = true;
+      name.hidden = false;
+      nav.hidden = false;
+    } else {
+      status.textContent = 'Perfil no disponible. Verifica el QR de tu ejecutivo.';
+    }
   }
+
+  // FX táctil/teclado breve, sin cancelar el evento ni retrasar el enlace.
+  nav?.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(anchor => {
+    let releaseTimer: number | undefined;
+    anchor.addEventListener('click', () => {
+      anchor.classList.add('is-pressed');
+      window.clearTimeout(releaseTimer);
+      releaseTimer = window.setTimeout(() => anchor.classList.remove('is-pressed'), 420);
+    });
+  });
 </script>

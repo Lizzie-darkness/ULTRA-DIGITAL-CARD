@@ -49,7 +49,13 @@ La revisión matemática **no reemplaza** las capturas en DevTools ni las prueba
 ## Cómo revisar
 
 1. Ejecutar `npm run dev`.
-2. Abrir `/contacto/?id=001`.
+2. Abrir `/contacto/oscar-gomez/`, `/contacto/adriana-martinez/` y `/contacto/yonatan-garnica/`.
 3. En Chrome, abrir DevTools y activar la barra de dispositivos (Ctrl + Shift + M en Windows).
 4. Elegir los presets indicados y revisar la rotación y los modos de plegado.
 5. Revisar el ciclo completo de los halos, la pulsación de los botones y un perfil con nombre largo.
+
+## Cierre V1 — QA automatizado
+
+Chromium: 31 configuraciones de viewport × 3 perfiles = 93 casos, sin incidencias detectadas en desbordamiento horizontal, simetría de márgenes laterales (mínimo observado/requerido en prueba: 19 px), altura de botones (≥44 px), eje vertical icono/etiqueta/flecha, carga de las tres fuentes oficiales de la copia local, URLs de acciones y errores inesperados de navegador. Las tres rutas permanentes funcionan con JavaScript desactivado. Se probaron los tres alias numéricos vigentes y cinco casos de identificador retirado o inválido.
+
+Se mantienen pendientes las verificaciones en dispositivos físicos y Safari iOS, las áreas seguras reales y la revisión visual de todo el ciclo de animación.

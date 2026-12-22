@@ -1,19 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { profiles, selectProfile, whatsappHref, safeHttps, contactLinks } from '../src/data/profiles.ts';
+import { profiles, selectProfile, selectProfileBySlug, whatsappHref, safeHttps, contactLinks } from '../src/data/profiles.ts';
 
-test('ID individual selecciona únicamente su perfil', () => {
-  assert.equal(selectProfile('?id=001')?.name, 'Johan Rodríguez');
-  assert.equal(selectProfile('?id=002')?.name, 'Ejecutivo de prueba 02');
+const expected = [
+  { id: '004', slug: 'oscar-gomez', name: 'Oscar Gómez', whatsapp: '525525055228' },
+  { id: '005', slug: 'adriana-martinez', name: 'Adriana Martínez', whatsapp: '525510149150' },
+  { id: '006', slug: 'yonatan-garnica', name: 'Yonatan Garnica', whatsapp: '525519160969' },
+];
+
+test('solo los tres ejecutivos autorizados se publican', () => {
+  assert.deepEqual(profiles.map(({ active, ...p }) => p), expected);
+  assert.ok(profiles.every(p => p.active));
 });
-test('ID ausente, inválido, ambiguo o desconocido no tiene fallback', () => {
-  for (const query of ['', '?id=', '?id=999', '?id=001&id=002', '?id=<script>', '?id=1']) {
-    assert.equal(selectProfile(query), undefined);
+test('IDs, slugs y números únicos; rutas correctas por ejecutivo', () => {
+  for (const key of ['id', 'slug', 'whatsapp']) {
+    assert.equal(new Set(profiles.map(p => p[key])).size, profiles.length);
+  }
+  for (const p of expected) {
+    assert.equal(selectProfile('?id=' + p.id)?.name, p.name);
+    assert.equal(selectProfileBySlug(p.slug)?.name, p.name);
   }
 });
-test('los identificadores son únicos y los perfiles inactivos no se seleccionan', () => {
-  assert.equal(new Set(profiles.map(p => p.id)).size, profiles.length);
-  for (const p of profiles.filter(p => !p.active)) assert.equal(selectProfile('?id=' + p.id), undefined);
+test('IDs de revisión retirados y valores inválidos sin fallback', () => {
+  for (const query of ['', '?id=', '?id=001', '?id=002', '?id=003', '?id=999', '?id=004&id=005', '?id=<script>', '?id=4']) {
+    assert.equal(selectProfile(query), undefined);
+  }
+  for (const slug of ['', 'johan-rodriguez', 'no-existe']) assert.equal(selectProfileBySlug(slug), undefined);
 });
 test('WhatsApp valida formato internacional y no inventa destinos', () => {
   assert.equal(whatsappHref(''), '');
@@ -25,17 +37,13 @@ test('enlaces corporativos aceptan únicamente HTTPS sin credenciales', () => {
   assert.equal(safeHttps('https://example.com/contacto'), 'https://example.com/contacto');
   for (const url of ['', 'javascript:alert(1)', 'http://example.com', 'https://a:b@example.com']) assert.equal(safeHttps(url), '');
 });
-test('Johan tiene sus cuatro destinos de contacto', () => {
-  assert.deepEqual(contactLinks(selectProfile('?id=001')), {
-    whatsapp: 'https://wa.me/525519160969',
-    instagram: 'https://www.instagram.com/ultrabrandsmx/',
-    facebook: 'https://www.facebook.com/ultrabrandsmx',
-    website: 'https://ultrabrands.mx/',
-  });
-});
-test('el perfil ficticio comparte redes pero no hereda WhatsApp de Johan', () => {
-  const demo = contactLinks(selectProfile('?id=002'));
-  const johan = contactLinks(selectProfile('?id=001'));
-  assert.equal(demo.whatsapp, '');
-  assert.deepEqual({...demo, whatsapp: johan.whatsapp}, johan);
+test('cada ejecutivo tiene su WhatsApp individual y redes compartidas', () => {
+  for (const p of expected) {
+    assert.deepEqual(contactLinks(selectProfileBySlug(p.slug)), {
+      whatsapp: 'https://wa.me/' + p.whatsapp,
+      instagram: 'https://www.instagram.com/ultrabrandsmx/',
+      facebook: 'https://www.facebook.com/ultrabrandsmx',
+      website: 'https://ultrabrands.mx/',
+    });
+  }
 });

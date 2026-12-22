@@ -308,9 +308,8 @@ h1 {
   justify-self: stretch;
   text-align: center;
   overflow-wrap: anywhere;
-  /* Corrección óptica de Founders Grotesk: su dibujo visible queda alto
-     respecto al centro de su caja de línea (2–4 px a 24 px). */
-  transform: translateY(.125em);
+  /* Texto, iconos y flecha en el mismo eje vertical. */
+  transform: none;
 }
 footer {
   width: 100%;

@@ -1,65 +1,58 @@
-# ULTRA Digital Card · V0.4 (desarrollo)
+# ULTRA Digital Card · V1 — entrega
 
-Un dominio, una landing maestra y un identificador permanente por ejecutivo. Proyecto Astro estático para posterior entrega al proveedor.
+V1 visual aprobada: fondo ULTRA animado mediante CSS/SVG, botones glass, tipografía y retícula originales. La propuesta de video V2 permanece independiente en `feature/animacion-v2`.
 
-## Cómo funciona
+## Perfiles y QR
 
-El QR apunta a una URL como `https://dominio.example/contacto/?id=001`.
-El navegador lee el ID de la URL y el módulo `src/data/profiles.ts` devuelve el perfil activo correspondiente. La misma interfaz muestra el nombre y WhatsApp individual, más Instagram, Facebook y website compartidos.
+Una plantilla Astro estática, tres perfiles en `src/data/profiles.ts`. El build genera una URL directa por ejecutivo, con nombre y destinos de contacto ya presentes en el HTML (no depende de JavaScript para mostrar la tarjeta). Sin servidor de aplicación ni base de datos.
 
-- `/contacto/?id=001`: Johan Rodríguez (perfil de revisión).
-- `/contacto/?id=002`: ejecutivo ficticio para comprobar que la UI cambia de perfil.
-- `/contacto/?id=003`: ejemplo inactivo; no se muestra la tarjeta.
-- Sin ID, ID desconocido o ID repetido: perfil no disponible; nunca se muestra por defecto el WhatsApp de otra persona.
-- `/`: redirección a la landing, sin perfil predeterminado.
-- `/contacto/johan-rodriguez/`: alias del enlace anterior de revisión.
+| Ejecutivo | URL permanente (ruta) | ID técnico |
+|---|---|---|
+| Oscar Gómez | `/contacto/oscar-gomez/` | 004 |
+| Adriana Martínez | `/contacto/adriana-martinez/` | 005 |
+| Yonatan Garnica | `/contacto/yonatan-garnica/` | 006 |
 
-El diseño, los estilos y los recursos se comparten. No se requiere base de datos ni servidor dedicado. El ref de la rama `main` conserva la V0.3 para comparación.
+Los QR deben apuntar a estas rutas bajo el dominio HTTPS definitivo del proveedor. No reutilizar los IDs 001–003 de revisión: se retiraron junto con sus perfiles ficticios. Los alias `/contacto/?id=004`, `005`, `006` funcionan, pero no son las URLs recomendadas para impresión. Un ID desconocido o repetido nunca muestra el contacto de otro ejecutivo; los slugs desconocidos deben responder con `404.html`.
 
-### Administración
+Las redes corporativas se administran una sola vez en `corporateLinks`. El WhatsApp es individual. No editar un slug/ID después de imprimir el QR. Para altas/bajas, editar el módulo de perfiles, ejecutar pruebas y recompilar.
 
-Editar `src/data/profiles.ts`: agregar objetos con ID único permanente, nombre, número WhatsApp (código internacional y número, sin extensiones) y estado activo. Editar `corporateLinks` una sola vez. Los enlaces vacíos se mantienen deshabilitados y nunca se inventan destinos de contacto. Retirar perfiles ficticios antes de producción.
+**Privacidad:** los nombres y teléfonos comerciales se publican en HTML/JS; solo incluir datos autorizados para difusión. Retirar los datos de los perfiles dados de baja si ya no deben publicarse.
 
-**Privacidad:** los datos incluidos en el archivo se compilan en JavaScript público. Solo almacenar información comercial expresamente autorizada para difusión. Desactivar un perfil impide mostrarlo en la interfaz, pero no convierte sus datos en privados: retirar los datos no autorizados del módulo y publicar la nueva compilación.
+## Requisitos y ejecución
 
-Después de modificar perfiles, ejecutar build y publicar todo `dist/`. No cambiar los ID ni las URLs definitivas una vez impresos los QR.
+Node.js 24 LTS o superior compatible, npm. Astro y dependencias fijados con `package-lock.json`. El proyecto usa Astro 7.5.3 y overrides de `css-select` 7.0.0 y `css-what` 8.1.0 para corregir las alertas de auditoría; se verificó build y optimización SVG. Revisar y retirar los overrides cuando Astro/SVGO integren versiones corregidas de forma nativa.
 
-## Desarrollo local
-
-Utilizar Node.js 24 (incluye soporte para ejecutar los tests TypeScript) y npm. Si tienes el lockfile original, validar la versión de dependencias y usar `npm ci`; de lo contrario:
+Desde la carpeta del proyecto:
 
 ```powershell
-npm install
+npm ci
 npm test
 npm run dev
 ```
 
-Abrir http://localhost:4321/contacto/?id=001 o http://localhost:4321/contacto/?id=002.
+Si Node se administra con mise en Windows, anteponer `mise exec --` a cada comando, por ejemplo `mise exec -- npm ci`.
 
-Founders Grotesk no se distribuye en Git. Copiar las fuentes autorizadas desde los recursos oficiales a `public/fonts/`, siguiendo `public/fonts/LEEME.txt`. Confirmar licencia web antes de publicar. Si no están presentes, el navegador utiliza el fallback Arial.
+### Tipografías de marca
 
-## Compilación y entrega
+Las fuentes Founders Grotesk no se incluyen en Git por licencia. Copiar **Regular, Medium y Bold** desde los archivos de marca autorizados a `public/fonts/` (ver LEEME.txt). Confirmar que la licencia permite publicación web y entrega al proveedor. El build verifica las tres fuentes antes de compilar para evitar una entrega con fallback tipográfico. No publicar las fuentes sin autorización.
+
+## Compilación y entrega al proveedor
 
 ```powershell
 npm run build
 npm run preview
 ```
 
-`dist/` se publica en la raíz del dominio de hosting estático. Si el proveedor asigna una subruta, ajustar y probar todas las rutas de los recursos antes de entregar. Crear los QR definitivos solo después de confirmar dominio/URLs y datos reales.
+Entregar el código del repositorio, su lockfile y la carpeta `dist/` generada con las fuentes web autorizadas. Publicar el contenido de `dist/` en la raíz de un dominio HTTPS que sirva índices de carpetas (`index.html`) y configure la página de error `404.html`. Si se utiliza una subruta, ajustar antes las URLs de recursos CSS y probar el build en ese entorno.
 
-## Control de versiones
+No publicar `node_modules/`, `.git/`, ni datos privados. La V1 no requiere procesos Node en el servidor; Node se usa para compilar. Mantén control de versiones de todos los perfiles y no cambies las rutas ya impresas.
 
-- `main`: V0.3 de revisión interna, reconstruida desde el ZIP base y el parche V0.3.
-- `develop`: perfiles TypeScript, selector y primeros ajustes editoriales.
-- Las ramas no representan una versión publicada en producción.
+## Validación y cierre
 
-## Pendientes antes de aprobar
+- `npm test`: pruebas de ID, slugs, perfiles autorizados y enlaces.
+- `npm run build`: verificación previa de tipografías y compilación estática.
+- `npm audit`: ejecutar en la copia final; las alertas pueden cambiar con el tiempo.
+- `docs/RESPONSIVE_QA.md`: matriz de tamaños y criterios.
+- `docs/ENTREGA_V1.md`: checklist de handoff, pruebas y pendientes externos.
 
-- Validar logo, uso de fuentes comerciales y degradados con dirección de arte.
-- QA responsive (320 px, móviles, iPad vertical y horizontal, web/4K); restaurar profundidad del tratamiento visual inicial.
-- Integrar referencia de movimiento de círculos cuando sea aprobada.
-- Validar en navegador los destinos corporativos y el WhatsApp de Johan facilitados para revisión; completar los datos autorizados de los demás ejecutivos y eliminar perfiles ficticios.
-- Revisar dependencias (en la instalación previa se reportaron vulnerabilidades), obtener lockfile y ejecutar build, pruebas funcionales y accesibilidad en navegador.
-- Validar dominio y hosting, QR definitivos y documentación de handoff.
-
-Los tests de Node validan la selección y los enlaces; no sustituyen la compilación ni las pruebas visuales de Astro.
+Antes de imprimir QR: confirmar dominio definitivo, validar los tres WhatsApp y el hosting de producción con el proveedor, aprobar licencia de fuentes.

@@ -1,18 +1,12 @@
 ---
-// Alias del enlace utilizado en las primeras revisiones. No duplica la landing.
+import DigitalCard from '../../components/DigitalCard.astro';
+import { profiles } from '../../data/profiles';
+
 export function getStaticPaths() {
-  return [{ params: { slug: 'johan-rodriguez' }, props: { id: '001' } }];
+  return profiles.filter(profile => profile.active).map(profile => ({
+    params: { slug: profile.slug }, props: { profile },
+  }));
 }
-const { id } = Astro.props;
-const destination = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/contacto/?id=${id}`;
+const { profile } = Astro.props;
 ---
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="refresh" content={`0;url=${destination}`} />
-  <title>ULTRA Digital Card</title>
-</head>
-<body><a href={destination}>Abrir perfil</a></body>
-</html>
+<DigitalCard profile={profile} />
