@@ -5,6 +5,7 @@
  */
 export interface ExecutiveProfile {
   readonly id: string;
+  readonly slug: string;
   readonly name: string;
   readonly whatsapp: string;
   readonly active: boolean;
@@ -16,10 +17,11 @@ export const corporateLinks = {
   website: 'https://ultrabrands.mx/',
 } as const;
 
+// Los ID 001–003 se reservaron para pruebas y quedan retirados.
 export const profiles: readonly ExecutiveProfile[] = [
-  { id: '001', name: 'Johan Rodríguez', whatsapp: '525519160969', active: true },
-  { id: '002', name: 'Ejecutivo de prueba 02', whatsapp: '', active: true },
-  { id: '003', name: 'Ejecutivo de prueba inactivo', whatsapp: '', active: false },
+  { id: '004', slug: 'oscar-gomez', name: 'Oscar Gómez', whatsapp: '525525055228', active: true },
+  { id: '005', slug: 'adriana-martinez', name: 'Adriana Martínez', whatsapp: '525510149150', active: true },
+  { id: '006', slug: 'yonatan-garnica', name: 'Yonatan Garnica', whatsapp: '525519160969', active: true },
 ];
 
 export type ContactKind = 'whatsapp' | 'instagram' | 'facebook' | 'website';
@@ -29,6 +31,10 @@ export function selectProfile(search: string): ExecutiveProfile | undefined {
   const values = new URLSearchParams(search).getAll('id');
   if (values.length !== 1 || !/^\d{3,}$/.test(values[0])) return undefined;
   return profiles.find(profile => profile.id === values[0] && profile.active);
+}
+
+export function selectProfileBySlug(slug: string): ExecutiveProfile | undefined {
+  return profiles.find(profile => profile.slug === slug && profile.active);
 }
 
 export function whatsappHref(value: string): string {
